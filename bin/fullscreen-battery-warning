@@ -1,0 +1,95 @@
+#!/usr/bin/python3
+"""Show battery-only warnings above fullscreen windows on the X11 desktop."""
+import argparse
+import os
+import pathlib
+import sys
+import fcntl
+
+import gi
+gi.require_version('Gtk', '3.0')
+gi.require_version('Gdk', '3.0')
+from gi.repository import Gdk, GLib, Gtk
+
+BATTERY = pathlib.Path('/sys/class/power_supply/BAT0')
+THRESHOLDS = (20, 10, 5)
+shown = set()
+windows = []
+
+
+def dismiss(window):
+    if window in windows:
+        windows.remove(window)
+        window.destroy()
+    return False
+
+
+def warn(level, test=False):
+    display = Gdk.Display.get_default()
+    if display is None:
+        return
+    for index in range(display.get_n_monitors()):
+        monitor = display.get_monitor(index)
+        geometry = monitor.get_geometry()
+        window = Gtk.Window(type=Gtk.WindowType.POPUP)
+        window.set_name('battery-fullscreen-warning')
+        window.set_decorated(False)
+        window.set_keep_above(True)
+        window.set_type_hint(Gdk.WindowTypeHint.NOTIFICATION)
+        window.set_default_size(380, 110)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        box.set_border_width(16)
+        title = Gtk.Label()
+        title.set_markup('<span foreground="#ff5a5f" size="x-large" weight="bold">⚠ Akkuwarnung%s</span>' % (' – Test' if test else ''))
+        message = Gtk.Label()
+        message.set_markup('<span size="large" weight="bold">Akku: %s %% – bitte Netzteil anschliessen.</span>' % level)
+        message.set_line_wrap(True)
+        button = Gtk.Button(label='Schliessen')
+        button.connect('clicked', lambda _button, w=window: dismiss(w))
+        for widget in (title, message, button):
+            box.pack_start(widget, True, True, 0)
+        window.add(box)
+        window.move(geometry.x + max(0, (geometry.width - 380) // 2), geometry.y + 36)
+        windows.append(window)
+        window.show_all()
+        GLib.timeout_add_seconds(20 if not test else 8, dismiss, window)
+
+
+def poll():
+    try:
+        status = (BATTERY / 'status').read_text().strip()
+        level = int((BATTERY / 'capacity').read_text().strip())
+    except (OSError, ValueError):
+        return True
+    if status != 'Discharging':
+        shown.clear()
+        return True
+    shown.difference_update(threshold for threshold in THRESHOLDS if level > threshold + 2)
+    crossed = [threshold for threshold in THRESHOLDS if level <= threshold and threshold not in shown]
+    if crossed:
+        shown.update(crossed)
+        warn(level)
+    return True
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--test', action='store_true')
+    args = parser.parse_args()
+    if args.test:
+        warn(20, test=True)
+        GLib.timeout_add_seconds(9, Gtk.main_quit)
+    else:
+        runtime = os.environ.get('XDG_RUNTIME_DIR', '/tmp')
+        lock = open(os.path.join(runtime, 'fullscreen-battery-warning.lock'), 'w')
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return
+        poll()
+        GLib.timeout_add_seconds(30, poll)
+    Gtk.main()
+
+
+if __name__ == '__main__':
+    main()

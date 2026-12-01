@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Akkuwarnung über Vollbild
+Exec=/usr/bin/python3 /home/devin/.local/bin/fullscreen-battery-warning
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true
+StartupNotify=false

@@ -43,6 +43,8 @@ util-linux
 zenity
 pkexec
 xcape
+python3-gi
+gir1.2-gtk-3.0
 ```
 
 `xcape-super-whisker` supports either Debian's `/usr/bin/xcape` or the existing local installation at `~/.local/xcape/usr/bin/xcape`.
@@ -71,7 +73,16 @@ Desktop entries and shell syntax can also be checked with:
 
 ```sh
 desktop-file-validate config/autostart/*.desktop config/xfce4/panel/launcher-*/*.desktop
-bash -n bin/* install.sh
+bash -n install.sh
+python3 -m py_compile bin/fullscreen-battery-warning
+```
+
+## Fullscreen battery warning
+
+`fullscreen-battery-warning` monitors `/sys/class/power_supply/BAT0` and displays a red-accented warning on each monitor while discharging at 20%, 10%, and 5%. The XFCE autostart entry starts it at login; other notifications are unaffected. It is designed for the X11 desktop and may not appear over every exclusive fullscreen application. Test it with:
+
+```sh
+python3 ~/.local/bin/fullscreen-battery-warning --test
 ```
 
 ## Install or restore
