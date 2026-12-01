@@ -1,5 +1,6 @@
 [Desktop Entry]
 Type=Application
+Hidden=true
 Name=Stabile XFCE-Fensterdarstellung
 Exec=xfwm4 --replace --compositor=off
 OnlyShowIn=XFCE;

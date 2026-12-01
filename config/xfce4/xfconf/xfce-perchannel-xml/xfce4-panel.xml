@@ -125,7 +125,7 @@
     </property>
     <property name="plugin-3" type="string" value="pulseaudio">
       <property name="enable-keyboard-shortcuts" type="bool" value="true"/>
-      <property name="known-players" type="string" value="firefox-esr;spotify;telegram-desktop_telegram-desktop"/>
+      <property name="known-players" type="string" value="Chromium;firefox-esr;spotify;telegram-desktop_telegram-desktop"/>
       <property name="volume-max" type="uint" value="150"/>
       <property name="volume-step" type="uint" value="5"/>
     </property>
@@ -155,6 +155,7 @@
     </property>
     <property name="plugin-11" type="string" value="systray">
       <property name="known-legacy-items" type="array">
+        <value type="string" value="steam"/>
         <value type="string" value="telegramdesktop"/>
         <value type="string" value="electron"/>
         <value type="string" value="blueman-tray"/>
@@ -169,6 +170,7 @@
         <value type="string" value="cloud-drive-ui"/>
       </property>
       <property name="known-items" type="array">
+        <value type="string" value="steam"/>
         <value type="string" value="discord_status_icon_1"/>
         <value type="string" value="codex-usage-desktop_status_icon_1"/>
         <value type="string" value="TelegramDesktop"/>
@@ -189,13 +191,23 @@
       <property name="button-icon" type="string" value="/usr/share/icons/hicolor/64x64/emblems/emblem-debian.png"/>
       <property name="recent" type="array">
         <value type="string" value="xfce4-terminal-emulator.desktop"/>
+        <value type="string" value="org.xfce.mousepad.desktop"/>
+        <value type="string" value="thinkpad-leistungsprofile.desktop"/>
         <value type="string" value="firefox-esr.desktop"/>
+        <value type="string" value="gparted.desktop"/>
+        <value type="string" value="xfce-display-settings.desktop"/>
+        <value type="string" value="xfce4-power-manager-settings.desktop"/>
+        <value type="string" value="org.xfce.mousepad-settings.desktop"/>
+        <value type="string" value="steam.desktop"/>
+        <value type="string" value="discord.desktop"/>
       </property>
       <property name="favorites" type="array">
         <value type="string" value="xfce4-terminal-emulator.desktop"/>
         <value type="string" value="synology-drive.desktop"/>
         <value type="string" value="firefox-esr.desktop"/>
         <value type="string" value="thunar.desktop"/>
+        <value type="string" value="ccsm.desktop"/>
+        <value type="string" value="thinkpad-leistungsprofile.desktop"/>
       </property>
     </property>
     <property name="plugin-30" type="string" value="launcher">

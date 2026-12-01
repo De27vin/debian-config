@@ -1,7 +1,7 @@
 [Desktop Entry]
 Version=1.0
 Icon=org.DolphinEmu.dolphin-emu
-Exec=/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=/app/bin/dolphin-emu-wrapper org.DolphinEmu.dolphin-emu
+Exec=/home/devin/Documents/SynologyDrive/Privat/Dokumente/Games/Nintendo-wii-dolphin/Setup/start-dolphin-tv.sh
 Terminal=false
 Type=Application
 Categories=Game;Emulator;
@@ -11,4 +11,4 @@ Comment=A Wii/GameCube Emulator
 X-Desktop-File-Install-Version=0.28
 X-Flatpak-RenamedFrom=dolphin-emu.desktop;
 X-Flatpak=org.DolphinEmu.dolphin-emu
-X-XFCE-Source=file:///var/lib/flatpak/app/org.DolphinEmu.dolphin-emu/x86_64/stable/1b150924d3216b59a3717245955cd7f3c7649edd0fecf39ebb697a0bd24304be/export/share/applications/org.DolphinEmu.dolphin-emu.desktop
+X-XFCE-Source=file:///home/devin/.local/share/applications/xfce-panel-dolphin.desktop

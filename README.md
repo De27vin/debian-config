@@ -144,9 +144,16 @@ PANEL_ALLOW_RESTART=0 ~/.local/bin/keep-panel-on-preferred-monitor --once
 
 ## Stable graphics, desktop recovery, audio and power profiles
 
-Compiz autostart is disabled. XFWM4 starts with compositing disabled, the
-configuration that eliminated persistent window trails on this ThinkPad.
-Compiz effects and Compiz-specific shortcuts are therefore no longer active.
+Compiz starts automatically; the XFWM4 replacement autostart is disabled.
+The active Compiz profile and XFWM4 settings are backed up under `config/`.
+The Compiz profile includes monitor geometry specific to this laptop's setup;
+review it when restoring to a different display layout.
+
+The Dolphin panel launcher uses the TV startup script in Devin's SynologyDrive
+folder. A reference copy and the source of its X11 focus helper are saved under
+`reference/dolphin-tv/`; the installer does not overwrite that external folder.
+Restoring the launcher on another system requires restoring the script and
+building its focus helper at the paths expected by the launcher and script.
 
 After a debounced monitor topology change (including position or resolution),
 the monitor helper rebuilds the XFCE background in a separate transient user
