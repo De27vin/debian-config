@@ -24,6 +24,11 @@ def dismiss(window):
     return False
 
 
+def dismiss_all():
+    for window in windows[:]:
+        dismiss(window)
+
+
 def warn(level, test=False):
     display = Gdk.Display.get_default()
     if display is None:
@@ -45,7 +50,7 @@ def warn(level, test=False):
         message.set_markup('<span size="large" weight="bold">Akku: %s %% – bitte Netzteil anschliessen.</span>' % level)
         message.set_line_wrap(True)
         button = Gtk.Button(label='Schliessen')
-        button.connect('clicked', lambda _button, w=window: dismiss(w))
+        button.connect('clicked', lambda _button: dismiss_all())
         for widget in (title, message, button):
             box.pack_start(widget, True, True, 0)
         window.add(box)
